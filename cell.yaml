@@ -2,6 +2,9 @@
 # Recurring costs, their value reviews and the aliases that map statement lines to them.
 # Amounts are exact (money = numeric(19,4), decimal = numeric(30,10); SPEC-003); cross-cell ids (account_id, ...) are plain bigints, not foreign keys.
 cell: subscriptions
+# GET /readyz: 200 when the API role reaches this cell's tables, 503 when not. It wakes a sleeping database, so
+# the uptime monitor stays on /health; only the weekly quality check asks it.
+database_readiness: true
 title: Subscriptions
 resources:
   subscription:
